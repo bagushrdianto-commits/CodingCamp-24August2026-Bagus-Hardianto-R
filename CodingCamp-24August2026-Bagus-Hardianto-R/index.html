@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER: GREETING + DATE/TIME ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="datetime">
+        <span id="current-time" class="time">00:00:00</span>
+        <span id="current-date" class="date">Monday, January 1, 2026</span>
+      </div>
+      <h1 id="greeting" class="greeting">Good Morning!</h1>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="dashboard">
+
+    <!-- === FOCUS TIMER === -->
+    <section class="card" id="timer-section">
+      <h2 class="card-title">
+        <span class="icon">⏱</span> Focus Timer
+      </h2>
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="timer-label" id="timer-label">Ready to focus</div>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="timer-start">Start</button>
+        <button class="btn btn-secondary" id="timer-stop">Stop</button>
+        <button class="btn btn-ghost" id="timer-reset">Reset</button>
+      </div>
+    </section>
+
+    <!-- === TO-DO LIST === -->
+    <section class="card" id="todo-section">
+      <h2 class="card-title">
+        <span class="icon">✅</span> To-Do List
+      </h2>
+
+      <div class="todo-input-row">
+        <input
+          type="text"
+          id="todo-input"
+          class="input"
+          placeholder="Add a new task..."
+          maxlength="120"
+        />
+        <button class="btn btn-primary" id="todo-add">Add</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list">
+        <!-- tasks rendered by JS -->
+      </ul>
+
+      <div class="todo-footer" id="todo-footer">
+        <span id="todo-count">0 tasks</span>
+        <button class="btn btn-ghost btn-sm" id="todo-clear-done">Clear Done</button>
+      </div>
+    </section>
+
+    <!-- === QUICK LINKS === -->
+    <section class="card" id="links-section">
+      <h2 class="card-title">
+        <span class="icon">🔗</span> Quick Links
+      </h2>
+
+      <div class="todo-input-row links-input-row">
+        <input
+          type="text"
+          id="link-name-input"
+          class="input"
+          placeholder="Label (e.g. YouTube)"
+          maxlength="30"
+        />
+        <input
+          type="url"
+          id="link-url-input"
+          class="input"
+          placeholder="https://..."
+        />
+        <button class="btn btn-primary" id="link-add">Add</button>
+      </div>
+
+      <div class="links-grid" id="links-grid">
+        <!-- links rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== EDIT TASK MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Edit Task</h3>
+      <input type="text" id="modal-input" class="input" maxlength="120" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-save">Save</button>
+        <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
